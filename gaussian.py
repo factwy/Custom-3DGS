@@ -1,3 +1,7 @@
+'''
+Gaussian Class
+'''
+
 import numpy as np
 from sklearn.neighbors import NearestNeighbors
 
@@ -6,23 +10,26 @@ class GaussianModel:
     """
     Attributes:
         xyz: 3D 위치 좌표      (N, 3)
-        color: SH 계수        (N, 3)
+        sh: SH 계수           (N, 3)
         scale: 스케일 파라미터  (N, 3)
         quat: 회전 파라미터     (N, 4) - [x, y, z, w]
         opacity: 불투명도      (N, 1)
     """
 
-    def __init__(self, xyz=None, color=None, scale=None, quat=None, opacity=None):
+    def __init__(self, xyz=None, sh=None, scale=None, quat=None, opacity=None):
         self.xyz = xyz
-        self.color = color
+        self.sh = sh
         self.scale = scale
         self.quat = quat
         self.opacity = opacity
 
+    def get_xyz(self):
+        return self.xyz
+
     def init_from_points(self, xyz, color):
         N = len(xyz)
         self.xyz = xyz
-        self.color = self.cal_color(color)
+        self.sh = self.cal_color(color)
         self.scale = self.cal_scale(xyz)
         self.quat = np.zeros((N, 4))
         self.quat[:, -1] = 1
